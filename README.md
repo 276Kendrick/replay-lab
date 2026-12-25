@@ -2,7 +2,7 @@
 
 Play at **https://276kendrick.github.io/replay-lab/**.
 
-The complete application source, tests, and licensed assets are in `replay-lab-source.zip`. The read-only Pages workflow extracts that archive in its build workspace, runs the checks, and publishes `dist/`. It does not write back to this repository. Download and extract the archive to edit or inspect individual source files.
+The complete source, tests, and licensed assets are in `replay-lab-source.zip`. The read-only Pages workflow extracts this bundle, runs the checks, and publishes `dist/`. Download and extract the bundle to edit individual files.
 
 
 A mobile-friendly chess arcade for 276kendrick. The title screen opens into tactical exercises from completed games, an opening bot, a character locker, and a cosmetic shop. Progress stays in the current browser and can be moved with save export/import.
@@ -62,3 +62,10 @@ One coin is earned per five XP. Coins buy six additional piece palettes and six 
 All 72 cosmetic sprites preserve the bundled Cburnett chess-piece paths and change only their palettes. `node scripts/build-skins.mjs` regenerates them. Their existing third-party license terms remain in `dist/licenses/`.
 
 `node scripts/check-cosmetics.mjs` checks ranks, coins, purchases, equipped ownership, saves, palettes, and board variables. `node scripts/check-pages.mjs` checks root/project-prefix assets and the GitHub Pages workflow. See [GITHUB_PAGES.md](GITHUB_PAGES.md) for publishing and moving an existing save.
+
+
+## Focused screens
+
+Home now recommends one short five-position session. Missions and achievements live in Progress, with a separate tab for each. Practice and game libraries initially show five entries. The locker surfaces owned characters and the next unlock, while later items stay in expandable sections. Bot setup uses simple defaults with optional customization. Board options and original-game comparisons open on request.
+
+The app still uses the fixed 276kendrick profile. General Chess.com username onboarding is planned, not implemented; see [PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md). Existing saves, rewards, and equipment remain compatible.
