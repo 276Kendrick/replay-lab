@@ -1,0 +1,54 @@
+name: Publish Chess Arcade to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Unpack application source
+        if: hashFiles('dist/index.html') == ''
+        run: python -m zipfile -e replay-lab-source.zip .
+      - name: Check chess, progression, cosmetics and project paths
+        run: |
+          node scripts/check.mjs
+          node scripts/check-board-effects.mjs
+          node scripts/check-opening-bot.mjs
+          node scripts/check-arcade.mjs
+          node scripts/check-arcade-views.mjs
+          node scripts/check-cosmetics.mjs
+          node scripts/check-pages.mjs
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload static application
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
